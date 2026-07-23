@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium, step-by-step recipe showcase for The Perfect Shakshuka. Make this classic, vibrant, and spiced tomato egg dish at home.">
+    <title>The Perfect Shakshuka Recipe | Showcase Card</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="recipe-container">
+        <!-- Header / Hero Section -->
+        <header class="recipe-header">
+            <div class="hero-image-wrapper">
+                <img src="shakshuka.png" alt="Perfect Shakshuka in a smoking hot cast-iron skillet topped with feta and herbs" class="hero-image">
+                <div class="hero-overlay"></div>
+                <div class="hero-text">
+                    <span class="recipe-tag">Mediterranean Classic</span>
+                    <h1 id="recipe-title">The Perfect Shakshuka</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="recipe-content">
+            
+            <!-- Description & Print -->
+            <div class="recipe-intro">
+                <p class="description">
+                    Shakshuka is a bright, one-pan meal of gently poached eggs in a simmering sauce of vine-ripened tomatoes, sweet bell peppers, onions, garlic, and a warm blend of aromatic spices like cumin, paprika, and cayenne. Originating in North Africa and deeply beloved across the Middle East, it is rustic, comfort food at its absolute finest. Best served hot out of the skillet with plenty of crusty warm bread to scoop up every last drop of delicious sauce.
+                </p>
+                <button onclick="window.print()" class="print-button" aria-label="Print Recipe">
+                    <svg class="icon-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Print Recipe
+                </button>
+            </div>
+
+            <!-- Preparation Details Table/Section -->
+            <section class="prep-details" aria-label="Preparation Details">
+                <div class="detail-card">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <div class="detail-info">
+                        <span class="detail-label">Prep Time</span>
+                        <time class="detail-value" datetime="PT15M">15 mins</time>
+                    </div>
+                </div>
+
+                <div class="detail-divider" role="presentation"></div>
+
+                <div class="detail-card">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <div class="detail-info">
+                        <span class="detail-label">Cook Time</span>
+                        <time class="detail-value" datetime="PT20M">20 mins</time>
+                    </div>
+                </div>
+
+                <div class="detail-divider" role="presentation"></div>
+
+                <div class="detail-card">
+                    <svg class="detail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                    <div class="detail-info">
+                        <span class="detail-label">Yield</span>
+                        <span class="detail-value">Serves 4</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ingredients & Instructions Grid -->
+            <div class="recipe-grid">
+                
+                <!-- Ingredients Section (Interactive Checklist) -->
+                <section class="ingredients-section">
+                    <h2 class="section-title">Ingredients</h2>
+                    <p class="section-subtitle">Tap ingredients to check them off as you cook</p>
+                    <ul class="ingredients-list">
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>2 tablespoons</strong> extra virgin olive oil</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>1 medium</strong> yellow onion, finely chopped</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>1 medium</strong> red bell pepper, seeded and chopped</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>4 cloves</strong> garlic, finely minced</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>1 teaspoon</strong> ground cumin</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>1 teaspoon</strong> smoked paprika</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>¼ teaspoon</strong> cayenne pepper <small class="text-muted">(optional, for heat)</small></span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>1 can (28 ounces)</strong> whole peeled plum tomatoes <small class="text-muted">(crushed by hand)</small></span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>½ teaspoon</strong> kosher salt and freshly cracked black pepper <small class="text-muted">(to taste)</small></span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>5 to 6 large</strong> fresh eggs</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>½ cup</strong> feta cheese, crumbled</span>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox">
+                                <span class="custom-checkbox"></span>
+                                <span class="ingredient-text"><strong>¼ cup</strong> fresh cilantro or flat-leaf parsley, chopped</span>
+                            </label>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Instructions Section -->
+                <section class="instructions-section">
+                    <h2 class="section-title">Instructions</h2>
+                    <p class="section-subtitle">Follow these steps for the perfect skillet Shakshuka</p>
+                    <ol class="instructions-list">
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Sauté the Aromatics</h3>
+                                <p>Heat the olive oil in a large, deep skillet or cast-iron pan over medium heat. Add the chopped onion and red bell pepper. Cook, stirring occasionally, until the vegetables are soft and translucent, about 5 to 7 minutes.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Bloom the Garlic & Spices</h3>
+                                <p>Stir in the minced garlic, ground cumin, smoked paprika, and cayenne pepper. Sauté for about 1 minute until fragrant, making sure the garlic doesn't burn.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Simmer the Tomato Sauce</h3>
+                                <p>Pour in the crushed tomatoes along with their juices. Season with salt and pepper. Bring the sauce to a gentle simmer. Reduce heat to medium-low and let it bubble uncovered, stirring occasionally, for 10 minutes until the sauce thickens slightly and merges into a rich stew.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Create Wells & Add Eggs</h3>
+                                <p>Use a large spoon to make 5 or 6 small wells in the tomato sauce, spacing them out evenly. Crack an egg directly into each well. Season each egg with a tiny pinch of salt.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Poach to Perfection</h3>
+                                <p>Cover the skillet with a lid. Cook on medium-low heat for 5 to 8 minutes, or until the egg whites are fully set and opaque, but the yolks remain runny. Keep a close eye on it so the yolks do not overcook!</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="step-content">
+                                <h3 class="step-title">Garnish and Serve</h3>
+                                <p>Remove the pan from the heat. Scatter the crumbled feta cheese and freshly chopped cilantro (or parsley) over the top. Serve immediately, piping hot, straight from the skillet with warm crusty bread or pita for dipping.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="recipe-footer">
+            <p>Made with HTML & CSS with ❤️ for cooking. Showcase design by Antigravity.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

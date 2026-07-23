@@ -1,0 +1,629 @@
+/* ==========================================================================
+   Design Tokens & Root Variables
+   ========================================================================== */
+:root {
+    /* Color Palette */
+    --color-primary: hsl(14, 75%, 47%);        /* Rich Terracotta */
+    --color-primary-dark: hsl(14, 75%, 38%);   /* Deep Terracotta */
+    --color-primary-light: hsl(14, 75%, 95%);  /* Light Warm Tint */
+    --color-bg-page: #f9f6f0;                  /* Soft Warm Cream */
+    --color-bg-card: #ffffff;                  /* Clean White */
+    --color-text-main: #2b2a27;                /* Warm Charcoal */
+    --color-text-muted: #6e6b64;               /* Muted Earthy Gray */
+    --color-text-light: #9e9a90;               /* Light Gray */
+    --color-border: #ebdcd0;                   /* Soft Clay Border */
+    --color-accent-gold: #f39c12;              /* Warm Egg Yolk Yellow */
+    --color-shadow: rgba(43, 42, 39, 0.08);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Spacing & Borders */
+    --border-radius-lg: 24px;
+    --border-radius-md: 12px;
+    --border-radius-sm: 8px;
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text-main);
+    background-color: var(--color-bg-page);
+    padding: 2.5rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Main Container Card */
+.recipe-container {
+    background-color: var(--color-bg-card);
+    max-width: 860px;
+    width: 100%;
+    border-radius: var(--border-radius-lg);
+    box-shadow: 0 20px 40px var(--color-shadow);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Hero Section / Header
+   ========================================================================== */
+.recipe-header {
+    position: relative;
+    width: 100%;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.02);
+    transition: transform 6s ease;
+}
+
+.hero-image-wrapper:hover .hero-image {
+    transform: scale(1.07);
+}
+
+/* Dark Gradient Overlay for text legibility */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(43, 42, 39, 0) 40%,
+        rgba(43, 42, 39, 0.3) 60%,
+        rgba(43, 42, 39, 0.85) 100%
+    );
+    z-index: 1;
+}
+
+.hero-text {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 3rem 4rem;
+    z-index: 2;
+    color: #ffffff;
+}
+
+.recipe-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-accent-gold);
+    margin-bottom: 0.75rem;
+    animation: fadeIn 1s ease 0.3s backwards;
+}
+
+#recipe-title {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.15;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 1s ease 0.5s backwards;
+}
+
+/* ==========================================================================
+   Recipe Content Layout
+   ========================================================================== */
+.recipe-content {
+    padding: 3.5rem 4rem;
+}
+
+/* Intro & Description */
+.recipe-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    flex: 1;
+}
+
+/* Print Button */
+.print-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    background-color: transparent;
+    border: 2px solid var(--color-border);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.print-button:hover {
+    background-color: var(--color-primary-light);
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+    transform: translateY(-2px);
+}
+
+.print-button:active {
+    transform: translateY(0);
+}
+
+.icon-print {
+    width: 16px;
+    height: 16px;
+}
+
+/* ==========================================================================
+   Preparation Details Panel
+   ========================================================================== */
+.prep-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-primary-light);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    padding: 1.5rem 2.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.detail-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.detail-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    font-weight: 500;
+}
+
+.detail-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.detail-divider {
+    width: 1px;
+    height: 36px;
+    background-color: var(--color-border);
+}
+
+/* ==========================================================================
+   Columns Grid Layout (Ingredients & Instructions)
+   ========================================================================== */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+    margin-bottom: 0.25rem;
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+}
+
+/* ==========================================================================
+   Ingredients Checklist (Interactive CSS)
+   ========================================================================== */
+.ingredients-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.ingredient-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: var(--border-radius-sm);
+    transition: var(--transition-smooth);
+}
+
+.ingredient-item:hover {
+    background-color: var(--color-primary-light);
+}
+
+/* Hide native checkbox */
+.ingredient-checkbox {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* Custom checkbox graphic */
+.custom-checkbox {
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-text-light);
+    border-radius: 4px;
+    background-color: #ffffff;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.ingredient-item:hover .custom-checkbox {
+    border-color: var(--color-primary);
+}
+
+/* Checked state graphic changes */
+.ingredient-checkbox:checked ~ .custom-checkbox {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+/* Checkmark SVG styled inside */
+.ingredient-checkbox:checked ~ .custom-checkbox::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Crossed out and faded text */
+.ingredient-text {
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    transition: var(--transition-smooth);
+}
+
+.ingredient-text strong {
+    color: var(--color-primary-dark);
+    font-weight: 600;
+    transition: var(--transition-smooth);
+}
+
+.ingredient-checkbox:checked ~ .ingredient-text {
+    text-decoration: line-through;
+    color: var(--color-text-light);
+}
+
+.ingredient-checkbox:checked ~ .ingredient-text strong {
+    color: var(--color-text-light);
+}
+
+.text-muted {
+    color: var(--color-text-light);
+    font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Instructions List (Custom Counters)
+   ========================================================================== */
+.instructions-list {
+    list-style: none;
+    counter-reset: instruction-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.instructions-list li {
+    counter-increment: instruction-counter;
+    position: relative;
+    padding-left: 3.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Elegant styled numbers */
+.instructions-list li::before {
+    content: counter(instruction-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: -0.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    opacity: 0.9;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 2px;
+    line-height: 1;
+}
+
+.step-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.step-title {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-text-main);
+}
+
+.instructions-list p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.recipe-footer {
+    text-align: center;
+    padding: 2.5rem 4rem;
+    background-color: var(--color-primary-light);
+    border-top: 1px solid var(--color-border);
+}
+
+.recipe-footer p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ==========================================================================
+   Responsive Styles & Media Queries
+   ========================================================================== */
+
+/* Tablet & Desktop Layout Shifts */
+@media (min-width: 768px) {
+    .recipe-grid {
+        grid-template-columns: 1fr 1.25fr;
+        gap: 4rem;
+    }
+    
+    /* Make instructions stand out visually on wider screens */
+    .instructions-section {
+        border-left: 1px solid var(--color-border);
+        padding-left: 2.5rem;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+
+    .recipe-container {
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+
+    .hero-image-wrapper {
+        height: 300px;
+    }
+
+    .hero-text {
+        padding: 2rem;
+    }
+
+    #recipe-title {
+        font-size: 2.25rem;
+    }
+
+    .recipe-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .recipe-intro {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .print-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .prep-details {
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.5rem 1rem;
+        align-items: flex-start;
+    }
+
+    .detail-card {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .detail-divider {
+        width: 100%;
+        height: 1px;
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+    body {
+        background-color: #ffffff;
+        color: #000000;
+        padding: 0;
+    }
+
+    .recipe-container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+    }
+
+    .hero-image-wrapper {
+        height: 250px;
+    }
+
+    .hero-text {
+        color: #000000;
+        position: static;
+        padding: 1.5rem 0;
+    }
+
+    .hero-overlay {
+        display: none;
+    }
+
+    #recipe-title {
+        color: #000000;
+        font-size: 2.5rem;
+        text-shadow: none;
+    }
+
+    .recipe-tag {
+        color: #555555;
+    }
+
+    .recipe-content {
+        padding: 0;
+    }
+
+    .print-button {
+        display: none; /* Hide print button on printed page */
+    }
+
+    .prep-details {
+        background-color: #ffffff;
+        border: 1px solid #000000;
+        color: #000000;
+        padding: 1rem;
+    }
+
+    .detail-icon {
+        color: #000000;
+    }
+
+    .recipe-grid {
+        display: block;
+    }
+
+    .ingredients-section,
+    .instructions-section {
+        margin-bottom: 2rem;
+        page-break-inside: avoid;
+        border-left: none !important;
+        padding-left: 0 !important;
+    }
+
+    .ingredient-checkbox {
+        display: none;
+    }
+
+    .custom-checkbox {
+        border-color: #000000;
+    }
+
+    .ingredient-item:hover {
+        background-color: transparent;
+    }
+
+    .instructions-list li::before {
+        color: #000000;
+        border-bottom-color: #000000;
+    }
+
+    .recipe-footer {
+        display: none;
+    }
+}
